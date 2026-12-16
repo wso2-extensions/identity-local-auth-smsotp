@@ -79,7 +79,7 @@ public class VonageProvider implements Provider {
                         String.format("Error occurred while sending SMS. Status : %s. Error: %s", status, errorText),
                         smsData.getToNumber(), Constants.VONAGE, ProviderUtil.toProviderStatus(status),
                         DiagnosticLog.ResultStatus.FAILED);
-                LOG.warn("Error occurred while sending SMS to "
+                ProviderUtil.logProviderFailure(LOG, "Error occurred while sending SMS to "
                         + ProviderUtil.hashTelephoneNumber(smsData.getToNumber()) + " using Vonage."
                         + " Status: " + response.getMessages().get(0).getStatus() + ". Error: " + errorText);
                 Constants.ErrorMessage error = resolveVonageError(status);

@@ -41,6 +41,19 @@ public class ProviderUtil {
     private static final Log LOG = LogFactory.getLog(ProviderUtil.class);
 
     /**
+     * Log an SMS provider failure as a warning, unless server logs are skipped for tenant SMS provider failures.
+     *
+     * @param log     Log of the provider.
+     * @param message Log message.
+     */
+    public static void logProviderFailure(Log log, String message) {
+
+        if (!LoggerUtils.isServerLogSkipped(LogConstants.TENANT_CONNECTION_SMS)) {
+            log.warn(message);
+        }
+    }
+
+    /**
      * Hash the given telephone number using SHA-256 to print in logs. This is to avoid printing the telephone
      * number as a PII.
      * @param telephoneNumber Telephone number to be hashed.

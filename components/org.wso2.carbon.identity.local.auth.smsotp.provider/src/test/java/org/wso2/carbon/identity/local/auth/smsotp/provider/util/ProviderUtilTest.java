@@ -18,6 +18,7 @@
 
 package org.wso2.carbon.identity.local.auth.smsotp.provider.util;
 
+import org.apache.commons.logging.Log;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
 import org.testng.Assert;
@@ -25,6 +26,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import org.wso2.carbon.identity.central.log.mgt.utils.LogConstants;
 import org.wso2.carbon.identity.central.log.mgt.utils.LoggerUtils;
 import org.wso2.carbon.identity.local.auth.smsotp.provider.constant.Constants;
 import org.wso2.carbon.utils.DiagnosticLog;
@@ -32,8 +34,11 @@ import org.wso2.carbon.utils.DiagnosticLog;
 import java.util.Map;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNull;
 
@@ -159,5 +164,29 @@ public class ProviderUtilTest {
                 ArgumentCaptor.forClass(DiagnosticLog.DiagnosticLogBuilder.class);
         mockedLoggerUtils.verify(() -> LoggerUtils.triggerDiagnosticLogEvent(captor.capture()));
         return captor.getValue();
+    }
+
+    @Test
+    public void testLogProviderFailureAsWarning() {
+
+        Log log = mock(Log.class);
+        mockedLoggerUtils.when(() -> LoggerUtils.isServerLogSkipped(
+                LogConstants.TENANT_CONNECTION_SMS)).thenReturn(false);
+
+        ProviderUtil.logProviderFailure(log, "failure");
+
+        verify(log).warn("failure");
+    }
+
+    @Test
+    public void testLogProviderFailureSkipped() {
+
+        Log log = mock(Log.class);
+        mockedLoggerUtils.when(() -> LoggerUtils.isServerLogSkipped(
+                LogConstants.TENANT_CONNECTION_SMS)).thenReturn(true);
+
+        ProviderUtil.logProviderFailure(log, "failure");
+
+        verifyNoInteractions(log);
     }
 }

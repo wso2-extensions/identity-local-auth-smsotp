@@ -100,7 +100,7 @@ public class CustomProvider implements Provider {
             ProviderUtil.triggerDiagnosticLogEvent(
                     String.format("Error occurred while sending SMS. Error: %s", errorText), smsData.getToNumber(),
                     smsSenderDTO.getProvider(), e.getProviderStatus(), DiagnosticLog.ResultStatus.FAILED);
-            LOG.warn("Error occurred while sending SMS to "
+            ProviderUtil.logProviderFailure(LOG, "Error occurred while sending SMS to "
                     + ProviderUtil.hashTelephoneNumber(smsData.getToNumber()) + " using custom provider."
                     + ". Error: " + errorText);
             String errorCode = e.getErrorCode();

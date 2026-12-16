@@ -79,7 +79,7 @@ public class TwilioProvider implements Provider {
                         String.format("Error occurred while sending SMS. Status : %s. Error: %s", status, errorText),
                         smsData.getToNumber(), Constants.TWILIO, ProviderUtil.toProviderStatus(status),
                         DiagnosticLog.ResultStatus.FAILED);
-                LOG.warn("Error occurred while sending SMS to "
+                ProviderUtil.logProviderFailure(LOG, "Error occurred while sending SMS to "
                         + ProviderUtil.hashTelephoneNumber(smsData.getToNumber()) + " using Twilio."
                         + " Status: " + status + ". Error: " + errorText);
                 Constants.ErrorMessage error = resolveTwilioMessageError(errorCode);
@@ -105,7 +105,8 @@ public class TwilioProvider implements Provider {
                         String.format("SMS was not accepted by the SMS provider. Status: %s.", message.getStatus()),
                         smsData.getToNumber(), Constants.TWILIO, ProviderUtil.toProviderStatus(message.getStatus()),
                         DiagnosticLog.ResultStatus.FAILED);
-                LOG.warn("SMS to " + ProviderUtil.hashTelephoneNumber(smsData.getToNumber())
+                ProviderUtil.logProviderFailure(LOG, "SMS to "
+                        + ProviderUtil.hashTelephoneNumber(smsData.getToNumber())
                         + " was not accepted by Twilio. Status: " + message.getStatus());
             } else {
                 ProviderUtil.triggerDiagnosticLogEvent("SMS was accepted by the SMS provider.",
@@ -124,7 +125,7 @@ public class TwilioProvider implements Provider {
                     String.format("Error occurred while sending SMS. Status : %s. Error: %s", status, errorText),
                     smsData.getToNumber(), Constants.TWILIO, ProviderUtil.toProviderStatus(status),
                     DiagnosticLog.ResultStatus.FAILED);
-            LOG.warn("Error occurred while sending SMS to "
+            ProviderUtil.logProviderFailure(LOG, "Error occurred while sending SMS to "
                     + ProviderUtil.hashTelephoneNumber(smsData.getToNumber()) + " using Twilio."
                     + " Status: " + e.getStatusCode() + ". Error: " + errorText);
             Constants.ErrorMessage error = resolveTwilioApiError(status);
